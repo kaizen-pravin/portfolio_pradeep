@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #87CEEB;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background: #5F9EA0;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .debug-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-form">
+        <h1>🧪 Contact Form Test</h1>
+        <p>Test your contact form before using it on the main portfolio.</p>
+        
+        <form id="testContactForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" value="Test User" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="test@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" value="Test Message from Portfolio" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required>This is a test message to verify the contact form is working properly. Please ignore this test submission.</textarea>
+            </div>
+            
+            <button type="submit" id="submitBtn">Send Test Message</button>
+        </form>
+        
+        <div id="status" class="status"></div>
+        <div id="debugInfo" class="debug-info" style="display: none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('testContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const status = document.getElementById('status');
+            const debugInfo = document.getElementById('debugInfo');
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                subject: document.getElementById('subject').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+            
+            // Show loading state
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            status.style.display = 'none';
+            debugInfo.style.display = 'none';
+            
+            // Send request
+            fetch('contact-working.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                
+                if (data.success) {
+                    status.className = 'status success';
+                    status.textContent = `✅ ${data.message}`;
+                    status.style.display = 'block';
+                    
+                    // Show debug info
+                    debugInfo.textContent = `Method Used: ${data.method}\nDebug Info: ${JSON.stringify(data.debug, null, 2)}`;
+                    debugInfo.style.display = 'block';
+                    
+                    // Reset form
+                    document.getElementById('testContactForm').reset();
+                } else {
+                    status.className = 'status error';
+                    status.textContent = `❌ ${data.message}`;
+                    status.style.display = 'block';
+                    
+                    // Show debug info
+                    debugInfo.textContent = `Error: ${data.error}\nDebug Info: ${JSON.stringify(data.debug_info, null, 2)}`;
+                    debugInfo.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                status.className = 'status error';
+                status.textContent = `❌ Network error: ${error.message}`;
+                status.style.display = 'block';
+            })
+            .finally(() => {
+                // Reset button state
+                submitBtn.textContent = 'Send Test Message';
+                submitBtn.disabled = false;
+            });
+        });
+        
+        // Add some helpful info
+        console.log('🧪 Contact Form Test Page Loaded');
+        console.log('📧 Testing endpoint: contact-working.php');
+        console.log('🔍 Check browser console for detailed logs');
+    </script>
+</body>
+</html>
+

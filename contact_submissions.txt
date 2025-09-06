@@ -1,0 +1,21 @@
+{"timestamp":"2025-08-26 19:42:08","name":"Test User","email":"test@example.com","subject":"Test Message from Portfolio","message":"This is a test message to verify the contact form is working properly. Please ignore this test submission.","ip":"127.0.0.1"}
+
+==================================================
+New Contact Form Submission
+Date: August 26, 2025 7:43 PM
+From: Pravinkumar Murugesan <awspravin1601@gmail.com>
+Subject: Hiring for DATA ENGINEER Role
+Message:
+hmm
+IP Address: ::1
+==================================================
+
+==================================================
+New Contact Form Submission
+Date: August 26, 2025 8:26 PM
+From: Pravin <awspravin1601@gmail.com>
+Subject: Hiring for DATA ENGINEER Role
+Message:
+IMMEDIATE HIRING
+IP Address: ::1
+==================================================
